@@ -1,10 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 const Services = () => {
   const [activeService, setActiveService] = useState(0);
+  const location = useLocation();
 
   const services = [
     {
+      id: "mobilerepair",
       title: "Mobile Repair",
       description:
         "Professional repair services for all major mobile brands. We ensure fast and reliable service using genuine spare parts.",
@@ -17,6 +20,7 @@ const Services = () => {
       icon: "🔧",
     },
     {
+      id: "accessories",
       title: "Accessories",
       description:
         "Shop original mobile accessories including cases, chargers, and headphones. Stylish, durable, and compatible with all models.",
@@ -29,6 +33,7 @@ const Services = () => {
       icon: "🎧",
     },
     {
+      id: "insurance",
       title: "Insurance",
       description:
         "Protect your mobile with our comprehensive insurance plans. Covers damage, theft, and accidental loss.",
@@ -42,9 +47,23 @@ const Services = () => {
     },
   ];
 
-  return (
+  useEffect(() => {
+    if (location.hash) {
+      const serviceId = location.hash.replace('#', '');
+      const serviceIndex = services.findIndex(service => service.id === serviceId);
+      if (serviceIndex !== -1) {
+        setActiveService(serviceIndex);
+        setTimeout(() => {
+          const servicesSection = document.querySelector('.services-page');
+          if (servicesSection) {
+            servicesSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      }
+    }
+  }, [location.hash, services]);
 
-    
+  return (
     <div className="services-page">
       <div className="container">
         <div className="page-header">
@@ -86,8 +105,6 @@ const Services = () => {
                 ))}
               </ul>
             </div>
-
-          
           </div>
         </div>
       </div>

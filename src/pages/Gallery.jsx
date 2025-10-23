@@ -70,11 +70,6 @@ const Shop = ({ addToCart, user }) => {
       <div className="container">
         <h1 className="page-title">Mobile Gallery</h1>
 
-        {/* {!user && (
-          <div className="register-alert">
-            <p>🔒 Please register to add items to your cart!</p>
-          </div>
-        )} */}
 
         <div className="products-grid">
           {products.map((product) => (
